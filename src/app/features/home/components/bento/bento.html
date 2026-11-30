@@ -1,0 +1,102 @@
+<section class="bento" [attr.aria-label]="i18n.t('a11y.summary')">
+  <!-- 1. Proyecto destacado (2 columnas × 3 filas) -->
+  @if (mainProject; as project) {
+    <a class="tile tile-link featured" [routerLink]="['/projects', project.slug]">
+      <div class="featured-top">
+        <span class="badge">{{ featuredLabel(project) }}</span>
+        <app-icon name="arrow-up-right" [size]="20" />
+      </div>
+
+      @if (project.coverImage) {
+        <img class="cover" [src]="project.coverImage" [alt]="i18n.localize(project.title)" loading="lazy" />
+      } @else {
+        <div class="cover cover-pending">{{ i18n.t('home.bento.screenshotPending') }}</div>
+      }
+
+      <div class="featured-body">
+        <h2 class="featured-title">{{ i18n.localize(project.title) }}</h2>
+        <p class="muted">{{ i18n.localize(project.summary) }}</p>
+        <ul class="tech-list">
+          @for (tech of project.technologies; track tech) {
+            <li class="tech">{{ tech }}</li>
+          }
+        </ul>
+      </div>
+    </a>
+  }
+
+  <!-- 2. Sobre mí -->
+  <div class="tile span-2 spaced">
+    <span class="label">{{ i18n.t('home.bento.aboutLabel') }}</span>
+    <p class="about-text">{{ i18n.t('home.bento.aboutText') }}</p>
+    <a routerLink="/about" class="text-link">{{ i18n.t('home.bento.aboutLink') }} →</a>
+  </div>
+
+  <!-- 3. Base -->
+  <div class="tile spaced">
+    <span class="label">{{ i18n.t('home.bento.baseLabel') }}</span>
+    <div class="stack-tight">
+      <span class="tile-heading">{{ i18n.t('home.bento.baseCity') }}</span>
+      <span class="muted small">{{ i18n.t('home.bento.baseMode') }}</span>
+    </div>
+  </div>
+
+  <!-- 4. Especialidad -->
+  <div class="tile spaced">
+    <span class="label">{{ i18n.t('home.bento.specialtyLabel') }}</span>
+    <span class="tile-heading">{{ i18n.t('home.bento.specialtyText') }}</span>
+  </div>
+
+  <!-- 5. Experiencia -->
+  <div class="tile span-2">
+    <div class="row-between">
+      <span class="label">{{ i18n.t('home.bento.experienceLabel') }}</span>
+      <a routerLink="/experience" class="text-link small">{{ i18n.t('home.bento.seeAll') }} →</a>
+    </div>
+    <ul class="experience-list">
+      @for (item of experience; track item.id) {
+        <li class="experience-item">
+          <span class="experience-role">{{ i18n.localize(item.roleShort) }} · {{ item.companyShort }}</span>
+          <span class="mono muted">{{ period(item) }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- 6. Stack -->
+  <div class="tile span-2">
+    <span class="label">{{ i18n.t('home.bento.stackLabel') }}</span>
+    <div class="skill-groups">
+      @for (group of skillGroups; track group.id) {
+        <div class="skill-row">
+          <span class="skill-label">{{ i18n.localize(group.label) }}</span>
+          @for (skill of group.skills; track skill) {
+            <span class="pill">{{ skill }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- 7 y 8. Proyectos 02 y 03 (solo si existen) -->
+  @for (project of otherProjects; track project.id; let i = $index) {
+    <a class="tile tile-link spaced" [routerLink]="['/projects', project.slug]">
+      <span class="label">{{ i18n.t('home.bento.projectLabel') }} {{ projectNumber(i) }}</span>
+      <div class="stack-tight">
+        <span class="project-title">{{ i18n.localize(project.title) }}</span>
+        <span class="muted small">{{ i18n.localize(project.summary) }}</span>
+      </div>
+    </a>
+  }
+
+  <!-- 9. Ver todos los proyectos -->
+  <a class="tile tile-link span-2 all-projects" routerLink="/projects">
+    <div class="stack-tight">
+      <span class="all-title">{{ i18n.t('home.bento.allProjectsTitle') }}</span>
+      <span class="muted small">{{ i18n.t('home.bento.allProjectsText') }}</span>
+    </div>
+    <span class="arrow-box">
+      <app-icon name="arrow-right" [size]="18" [strokeWidth]="2" />
+    </span>
+  </a>
+</section>

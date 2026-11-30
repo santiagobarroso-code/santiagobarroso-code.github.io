@@ -1,0 +1,90 @@
+@use 'tokens' as *;
+
+.cta-wrapper {
+  padding: $space-22 0 $space-18;
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: $space-18 $space-10;
+  border-radius: $radius-cta;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: -200px;
+  width: 680px;
+  height: 380px;
+  margin-left: -340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(167, 139, 250, 0.3),
+    rgba(56, 189, 248, 0.12) 45%,
+    rgba(56, 189, 248, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.cta-title,
+.cta-text,
+.cta-btn {
+  position: relative;
+}
+
+.cta-title {
+  max-width: 720px;
+  font-size: $fs-h2;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: $ls-display;
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: $radius-lg;
+  background: var(--text-strong);
+  color: var(--bg);
+  font-size: $fs-body;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform $dur-fast $ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@include reduced-motion {
+  .cta-btn:hover {
+    transform: none;
+  }
+}
+
+@include mobile {
+  .cta-wrapper {
+    padding: $space-12 0;
+  }
+
+  .cta {
+    padding: $space-12 $space-6;
+  }
+}

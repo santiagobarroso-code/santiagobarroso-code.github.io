@@ -1,17 +1,16 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { I18nService } from '../../../core/services/i18n.service';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Bento } from '../components/bento/bento';
+import { ContactCta } from '../components/contact-cta/contact-cta';
+import { Hero } from '../components/hero/hero';
 
 @Component({
   selector: 'app-home-page',
+  imports: [Hero, Bento, ContactCta],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<h1 class="placeholder">{{ i18n.t('nav.home') }}</h1>`,
-  styles: `
-    .placeholder {
-      padding: 88px 0;
-      font-size: clamp(36px, 6vw, 56px);
-    }
+  template: `
+    <app-hero />
+    <app-bento />
+    <app-contact-cta />
   `,
 })
-export class HomePage {
-  protected readonly i18n = inject(I18nService);
-}
+export class HomePage {}

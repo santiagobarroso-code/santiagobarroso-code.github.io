@@ -1,0 +1,292 @@
+@use 'tokens' as *;
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(160px, auto);
+  gap: $bento-gap;
+}
+
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: 26px;
+  border-radius: $radius-tile;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+
+.tile-link {
+  text-decoration: none;
+  transition:
+    transform $dur-base $ease,
+    border-color $dur-base $ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--ring);
+  }
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.spaced {
+  justify-content: space-between;
+}
+
+
+.label {
+  font-family: $font-mono;
+  font-size: $fs-label;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: $fs-small;
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 12px;
+}
+
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--violet);
+  text-decoration: none;
+
+  &.small {
+    font-size: $fs-small;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.tile-heading {
+  font-family: $font-display;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+
+.featured {
+  grid-column: span 2;
+  grid-row: span 3;
+  gap: 18px;
+}
+
+.featured-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+}
+
+.badge {
+  font-family: $font-mono;
+  font-size: $fs-label;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--blue);
+  padding: 5px 10px;
+  border-radius: $radius-pill;
+  border: 1px solid var(--blue-border);
+}
+
+.cover {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 240px;
+  border-radius: $radius-xl;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.cover-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  font-family: $font-mono;
+  font-size: $fs-small;
+  color: var(--muted);
+}
+
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.featured-title {
+  font-size: $fs-title-card;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin: 0;
+  padding: 2px 0 0;
+  list-style: none;
+}
+
+.tech {
+  font-family: $font-mono;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: $radius-sm;
+  background: var(--chip);
+}
+
+
+.about-text {
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: $ls-heading;
+}
+
+
+.experience-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-1 $space-4;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.experience-role {
+  font-size: $fs-body;
+  font-weight: 600;
+}
+
+
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+}
+
+.skill-label {
+  width: 84px;
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--violet);
+}
+
+.pill {
+  font-size: $fs-small;
+  padding: 5px 11px;
+  border-radius: $radius-pill;
+  border: 1px solid var(--border);
+}
+
+
+.project-title {
+  font-family: $font-display;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+
+.all-projects {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-6;
+  background: var(--surface);
+}
+
+.all-title {
+  font-family: $font-display;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.arrow-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-lg;
+  background: var(--text-strong);
+  color: var(--bg);
+}
+
+@include reduced-motion {
+  .tile-link:hover {
+    transform: none;
+  }
+}
+
+@include mobile {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2,
+  .featured {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
