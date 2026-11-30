@@ -1,0 +1,148 @@
+@use 'tokens' as *;
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+  padding-bottom: $space-22;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.section-title {
+  font-size: $fs-h3;
+  font-weight: 700;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  max-width: 760px;
+  font-size: $fs-lead;
+  color: var(--text-soft);
+}
+
+.btn-outline {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: $radius-lg;
+  border: 1px solid var(--border-strong);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color $dur-fast $ease;
+
+  &:hover {
+    border-color: var(--violet);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-6;
+  border-radius: $radius-tile;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $bento-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-title {
+  font-family: $font-display;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $space-2 $space-4;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 12px;
+}
+
+.label {
+  margin-top: $space-2;
+  font-family: $font-mono;
+  font-size: $fs-label;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  font-size: $fs-small;
+  padding: 5px 11px;
+  border-radius: $radius-pill;
+  border: 1px solid var(--border);
+}
+
+// ---------- Tecnologías ----------
+.skill-groups {
+  gap: $space-4;
+}
+
+.skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2 $space-4;
+}
+
+.skill-label {
+  width: 110px;
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--violet);
+}
+
+.language-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: $bento-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}

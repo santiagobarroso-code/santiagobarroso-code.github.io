@@ -6,6 +6,7 @@ import { ExperienceService } from '../../../../core/services/experience.service'
 import { I18nService } from '../../../../core/services/i18n.service';
 import { ProjectsService } from '../../../../core/services/projects.service';
 import { SkillsService } from '../../../../core/services/skills.service';
+import { yearOf } from '../../../../core/utils/date-format';
 import { Icon } from '../../../../shared/components/icon/icon';
 
 @Component({
@@ -33,12 +34,12 @@ export class Bento {
   }
 
   protected period(item: Experience): string {
-    if (item.endYear === null) {
-      return `${item.startYear} — ${this.i18n.t('home.bento.present')}`;
+    const start = yearOf(item.start);
+    if (item.end === null) {
+      return `${start} — ${this.i18n.t('home.bento.present')}`;
     }
-    return item.startYear === item.endYear
-      ? `${item.startYear}`
-      : `${item.startYear} — ${item.endYear}`;
+    const end = yearOf(item.end);
+    return start === end ? `${start}` : `${start} — ${end}`;
   }
 
   protected projectNumber(index: number): string {

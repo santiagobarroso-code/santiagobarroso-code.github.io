@@ -1,0 +1,33 @@
+@use 'tokens' as *;
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-18 0 $space-12;
+}
+
+.path {
+  font-family: $font-mono;
+  font-size: $fs-small;
+  font-weight: 500;
+  color: var(--violet);
+}
+
+.title {
+  font-size: $fs-h1;
+  font-weight: 700;
+  letter-spacing: $ls-display;
+}
+
+.lead {
+  max-width: 620px;
+  font-size: $fs-lead;
+  color: var(--muted);
+}
+
+@include mobile {
+  .page-header {
+    padding: $space-12 0 $space-8;
+  }
+}

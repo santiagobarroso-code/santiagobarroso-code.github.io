@@ -1,0 +1,48 @@
+<app-page-header path="/experience" [title]="i18n.t('experience.title')" [lead]="i18n.t('experience.lead')" />
+
+<ol class="timeline">
+  @for (item of items; track item.id) {
+    <li class="entry" [class.is-current]="item.end === null">
+      <span class="dot" aria-hidden="true"></span>
+
+      <article class="card">
+        <header class="card-header">
+          <div class="heading">
+            <h2 class="role">{{ i18n.localize(item.role) }}</h2>
+            <p class="company">{{ item.company }}</p>
+          </div>
+          <div class="meta">
+            <span class="mono">{{ period(item) }}</span>
+            <span class="muted small">{{ i18n.localize(item.location) }}</span>
+          </div>
+        </header>
+
+        @if (item.end === null || item.context) {
+          <div class="tags">
+            @if (item.end === null) {
+              <span class="tag tag-current">{{ i18n.t('experience.current') }}</span>
+            }
+            @if (item.context) {
+              <span class="tag">{{ i18n.localize(item.context) }}</span>
+            }
+          </div>
+        }
+
+        <ul class="responsibilities">
+          @for (line of i18n.localize(item.responsibilities); track $index) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+
+        <div class="tech">
+          <span class="label">{{ i18n.t('experience.technologies') }}</span>
+          <ul class="chip-list">
+            @for (tech of item.technologies; track tech) {
+              <li class="chip">{{ tech }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    </li>
+  }
+</ol>

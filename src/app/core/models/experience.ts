@@ -6,6 +6,10 @@ export interface Experience {
   companyShort: string;
   role: Localized;
   roleShort: Localized;
-  startYear: number;
-  endYear: number | null;
+  start: string;
+  end: string | null;
+  location: Localized;
+  context?: Localized;
+  responsibilities: Localized<string[]>;
+  technologies: string[];
 }

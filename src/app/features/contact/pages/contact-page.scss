@@ -1,0 +1,165 @@
+@use 'tokens' as *;
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding-bottom: $space-22;
+}
+
+.availability {
+  font-family: $font-mono;
+  font-size: $fs-small;
+  color: var(--text-soft);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  padding: $space-6;
+  border-radius: $radius-tile;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-lg;
+  background: var(--chip);
+  color: var(--violet);
+}
+
+.label {
+  font-family: $font-mono;
+  font-size: $fs-label;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: $fs-small;
+}
+
+.email-card {
+  flex-wrap: wrap;
+  padding: $space-8;
+  background: var(--surface);
+}
+
+.email-body {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  min-width: 0;
+}
+
+.email {
+  font-family: $font-display;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: $ls-heading;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0 22px;
+  border-radius: $radius-lg;
+  font-size: $fs-body;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-solid {
+  border: 0;
+  background: var(--text-strong);
+  color: var(--bg);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+
+  &:hover {
+    border-color: var(--violet);
+  }
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $bento-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-card {
+  height: 100%;
+  text-decoration: none;
+  transition:
+    transform $dur-base $ease,
+    border-color $dur-base $ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--ring);
+  }
+}
+
+.link-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.link-title {
+  font-family: $font-display;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@include reduced-motion {
+  .link-card:hover {
+    transform: none;
+  }
+}
+
+@include mobile {
+  .email-card {
+    padding: $space-6;
+  }
+}

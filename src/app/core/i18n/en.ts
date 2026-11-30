@@ -1,5 +1,6 @@
 import { Translations } from './es';
 
+/** Textos de la interfaz en inglés. Debe tener las mismas claves que es.ts. */
 export const en: Translations = {
   a11y: {
     skipToContent: 'Skip to content',
@@ -59,6 +60,38 @@ export const en: Translations = {
       text: 'Open to Software Developer and Full Stack roles.',
       button: 'Go to contact',
     },
+  },
+  about: {
+    title: 'About me',
+    lead: 'Who I am, what I specialize in and the technologies I work with.',
+    profileTitle: 'Profile',
+    specialtiesTitle: 'Areas of expertise',
+    educationTitle: 'Education',
+    coursesLabel: 'Relevant coursework',
+    skillsTitle: 'Technologies',
+    languagesTitle: 'Languages',
+    downloadCv: 'Download CV',
+  },
+  experience: {
+    title: 'Experience',
+    lead: 'Where I have worked, what I did in each place and with which technologies.',
+    present: 'Present',
+    current: 'Current role',
+    technologies: 'Technologies',
+  },
+  contact: {
+    title: 'Contact',
+    lead: 'Looking for someone for your team? Write to me and let’s talk.',
+    availability: 'Puebla, Mexico · Open to on-site, hybrid or remote work',
+    emailLabel: 'Email',
+    emailAction: 'Send email',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyEmail: 'Copy email',
+    linkedinText: 'My professional profile and experience',
+    githubText: 'My repositories and code',
+    cvLabel: 'CV',
+    cvText: 'Download my CV as a PDF',
   },
   footer: {
     madeWith: 'Built with Angular · GitHub Pages',

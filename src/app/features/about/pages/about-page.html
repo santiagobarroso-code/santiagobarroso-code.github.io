@@ -1,0 +1,78 @@
+<app-page-header path="/about" [title]="i18n.t('about.title')" [lead]="i18n.t('about.lead')" />
+
+<div class="content">
+  <!-- Perfil -->
+  <section class="section" aria-labelledby="about-profile">
+    <h2 id="about-profile" class="section-title">{{ i18n.t('about.profileTitle') }}</h2>
+    <div class="intro">
+      @for (paragraph of i18n.localize(about.intro); track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+    <a [href]="cvUrl()" download class="btn-outline">
+      <app-icon name="download" [size]="16" />
+      {{ i18n.t('about.downloadCv') }}
+    </a>
+  </section>
+
+  <!-- Especialización -->
+  <section class="section" aria-labelledby="about-specialties">
+    <h2 id="about-specialties" class="section-title">{{ i18n.t('about.specialtiesTitle') }}</h2>
+    <ul class="card-grid">
+      @for (item of about.specialties; track item.id) {
+        <li class="card">
+          <h3 class="card-title">{{ i18n.localize(item.title) }}</h3>
+          <p class="muted">{{ i18n.localize(item.description) }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- Formación -->
+  <section class="section" aria-labelledby="about-education">
+    <h2 id="about-education" class="section-title">{{ i18n.t('about.educationTitle') }}</h2>
+    <div class="card">
+      <div class="row-between">
+        <h3 class="card-title">{{ i18n.localize(about.education.degree) }}</h3>
+        <span class="mono muted">{{ i18n.localize(about.education.status) }}</span>
+      </div>
+      <p class="muted">{{ about.education.school }} · {{ i18n.localize(about.education.location) }}</p>
+      <p class="label">{{ i18n.t('about.coursesLabel') }}</p>
+      <ul class="chip-list">
+        @for (course of i18n.localize(about.education.courses); track course) {
+          <li class="pill">{{ course }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tecnologías -->
+  <section class="section" aria-labelledby="about-skills">
+    <h2 id="about-skills" class="section-title">{{ i18n.t('about.skillsTitle') }}</h2>
+    <div class="card skill-groups">
+      @for (group of skillGroups; track group.id) {
+        <div class="skill-row">
+          <span class="skill-label">{{ i18n.localize(group.label) }}</span>
+          <ul class="chip-list">
+            @for (skill of group.skills; track skill) {
+              <li class="pill">{{ skill }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Idiomas -->
+  <section class="section" aria-labelledby="about-languages">
+    <h2 id="about-languages" class="section-title">{{ i18n.t('about.languagesTitle') }}</h2>
+    <ul class="language-list">
+      @for (language of about.languages; track language.name.en) {
+        <li class="card language">
+          <span class="card-title">{{ i18n.localize(language.name) }}</span>
+          <span class="mono muted">{{ i18n.localize(language.level) }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

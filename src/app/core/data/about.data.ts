@@ -1,0 +1,111 @@
+import { Localized } from '../models/localized';
+
+export interface Specialty {
+  id: string;
+  title: Localized;
+  description: Localized;
+}
+
+export interface Education {
+  degree: Localized;
+  school: string;
+  status: Localized;
+  location: Localized;
+  courses: Localized<string[]>;
+}
+
+export interface SpokenLanguage {
+  name: Localized;
+  level: Localized;
+}
+
+export const ABOUT = {
+  intro: {
+    es: [
+      'Soy Ingeniero en Sistemas Computacionales por la UDLAP, enfocado en desarrollo frontend y full stack. Actualmente trabajo como Desarrollador Front End en Fundación Club Alpha de Puebla, donde desarrollo con Angular e Ionic y llevo los cambios de pruebas a producción.',
+      'Fuera del trabajo, construí desde cero el frontend de GymTracker, una plataforma para gimnasios disponible en Google Play. En mi servicio social en el Digital Makerspace de la UDLAP lideré el equipo de frontend, y en Corteza.AI trabajé como Machine Learning Engineer.',
+    ],
+    en: [
+      'I am a Computer Systems Engineer from UDLAP, focused on frontend and full stack development. I currently work as a Front End Developer at Fundación Club Alpha de Puebla, where I build with Angular and Ionic and take changes from staging to production.',
+      'Outside of work, I built the frontend of GymTracker from scratch, a gym platform available on Google Play. During my social service at the UDLAP Digital Makerspace I led the front-end team, and at Corteza.AI I worked as a Machine Learning Engineer.',
+    ],
+  } satisfies Localized<string[]>,
+
+  specialties: [
+    {
+      id: 'frontend',
+      title: { es: 'Frontend', en: 'Frontend' },
+      description: {
+        es: 'Interfaces web y móviles con Angular, Ionic y TypeScript, responsivas y diseñadas en Figma.',
+        en: 'Web and mobile interfaces with Angular, Ionic and TypeScript, responsive and designed in Figma.',
+      },
+    },
+    {
+      id: 'fullstack',
+      title: { es: 'Full Stack', en: 'Full Stack' },
+      description: {
+        es: 'APIs REST con Django REST Framework conectadas a frontends en Angular, con roles y actualizaciones en tiempo real.',
+        en: 'REST APIs with Django REST Framework connected to Angular frontends, with roles and real-time updates.',
+      },
+    },
+    {
+      id: 'mobile',
+      title: { es: 'Mobile', en: 'Mobile' },
+      description: {
+        es: 'Apps Android con Kotlin y Firebase, y apps híbridas con Ionic y Capacitor.',
+        en: 'Android apps with Kotlin and Firebase, and hybrid apps with Ionic and Capacitor.',
+      },
+    },
+    {
+      id: 'ai-ml',
+      title: { es: 'IA / ML', en: 'AI / ML' },
+      description: {
+        es: 'Experiencia con PyTorch y SpeechBrain, y despliegue de workers de IA en Kubernetes con GPU.',
+        en: 'Experience with PyTorch and SpeechBrain, and deploying AI workers on Kubernetes with GPUs.',
+      },
+    },
+  ] satisfies Specialty[],
+
+  education: {
+    degree: {
+      es: 'Ingeniería en Sistemas Computacionales',
+      en: 'B.S. in Computer Systems Engineering',
+    },
+    school: 'Universidad de las Américas Puebla (UDLAP)',
+    status: { es: 'Egresado, junio 2026', en: 'Graduated, June 2026' },
+    location: { es: 'Puebla, México', en: 'Puebla, Mexico' },
+    courses: {
+      es: [
+        'Estructuras de Datos',
+        'Bases de Datos Avanzadas',
+        'Ingeniería de Software',
+        'Sistemas Distribuidos',
+        'Aprendizaje Automático',
+        'Visión Computacional',
+        'Inteligencia Artificial',
+        'Seguridad Informática',
+        'Desarrollo de Apps Móviles',
+        'Interacción Humano-Computadora',
+      ],
+      en: [
+        'Data Structures',
+        'Advanced Databases',
+        'Software Engineering',
+        'Distributed Systems',
+        'Machine Learning',
+        'Computer Vision',
+        'Artificial Intelligence',
+        'Information Security',
+        'Mobile App Development',
+        'Human-Computer Interaction',
+      ],
+    },
+  } satisfies Education,
+
+  languages: [
+    { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
+    { name: { es: 'Inglés', en: 'English' }, level: { es: 'C2', en: 'C2' } },
+    { name: { es: 'Francés', en: 'French' }, level: { es: 'A1', en: 'A1' } },
+    { name: { es: 'Alemán', en: 'German' }, level: { es: 'A1', en: 'A1' } },
+  ] satisfies SpokenLanguage[],
+};

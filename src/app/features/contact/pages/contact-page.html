@@ -1,0 +1,61 @@
+<app-page-header path="/contact" [title]="i18n.t('contact.title')" [lead]="i18n.t('contact.lead')" />
+
+<div class="content">
+  <p class="availability">{{ i18n.t('contact.availability') }}</p>
+
+  <!-- Correo: tarjeta principal -->
+  <section class="card email-card" aria-labelledby="contact-email">
+    <div class="card-icon">
+      <app-icon name="mail" [size]="20" />
+    </div>
+    <div class="email-body">
+      <span id="contact-email" class="label">{{ i18n.t('contact.emailLabel') }}</span>
+      <a class="email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </div>
+    <div class="email-actions">
+      <a class="btn btn-solid" [href]="'mailto:' + profile.email">
+        {{ i18n.t('contact.emailAction') }}
+        <app-icon name="arrow-right" [size]="16" [strokeWidth]="2" />
+      </a>
+      <button type="button" class="btn btn-outline" [attr.aria-label]="i18n.t('contact.copyEmail')" (click)="copyEmail()">
+        {{ copied() ? i18n.t('contact.copied') : i18n.t('contact.copy') }}
+      </button>
+    </div>
+    <!-- Anuncia "Copiado" a lectores de pantalla -->
+    <span class="sr-only" aria-live="polite">{{ copied() ? i18n.t('contact.copied') : '' }}</span>
+  </section>
+
+  <!-- Otros enlaces -->
+  <ul class="link-grid">
+    <li>
+      <a class="card link-card" [href]="profile.linkedinUrl" target="_blank" rel="noopener">
+        <div class="card-icon"><app-icon name="linkedin" [size]="20" /></div>
+        <div class="link-body">
+          <span class="link-title">LinkedIn</span>
+          <span class="muted small">{{ i18n.t('contact.linkedinText') }}</span>
+        </div>
+        <app-icon name="arrow-up-right" [size]="18" />
+      </a>
+    </li>
+    <li>
+      <a class="card link-card" [href]="profile.githubUrl" target="_blank" rel="noopener">
+        <div class="card-icon"><app-icon name="github" [size]="20" /></div>
+        <div class="link-body">
+          <span class="link-title">GitHub</span>
+          <span class="muted small">{{ i18n.t('contact.githubText') }}</span>
+        </div>
+        <app-icon name="arrow-up-right" [size]="18" />
+      </a>
+    </li>
+    <li>
+      <a class="card link-card" [href]="cvUrl()" download>
+        <div class="card-icon"><app-icon name="download" [size]="20" /></div>
+        <div class="link-body">
+          <span class="link-title">{{ i18n.t('contact.cvLabel') }}</span>
+          <span class="muted small">{{ i18n.t('contact.cvText') }}</span>
+        </div>
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </li>
+  </ul>
+</div>
