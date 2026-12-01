@@ -1,0 +1,158 @@
+@if (project(); as project) {
+  <article class="detail">
+    <a routerLink="/projects" class="back">
+      <app-icon name="arrow-left" [size]="16" [strokeWidth]="2" />
+      {{ i18n.t('projects.back') }}
+    </a>
+
+    <!-- Encabezado -->
+    <header class="header">
+      <span class="path">/projects/{{ project.slug }}</span>
+      <h1 class="title">{{ i18n.localize(project.title) }}</h1>
+      <p class="lead">{{ i18n.localize(project.summary) }}</p>
+      <div class="tags">
+        <span class="tag">{{ i18n.localize(project.type) }}</span>
+        <span class="tag">{{ i18n.localize(project.context) }}</span>
+      </div>
+    </header>
+
+    <!-- Datos rápidos -->
+    <dl class="facts">
+      <div class="fact fact-wide">
+        <dt>{{ i18n.t('projects.role') }}</dt>
+        <dd>{{ i18n.localize(project.role) }}</dd>
+      </div>
+      <div class="fact">
+        <dt>{{ i18n.t('projects.period') }}</dt>
+        <dd class="mono">{{ period() }}</dd>
+      </div>
+      <div class="fact fact-full">
+        <dt>{{ i18n.t('projects.technologies') }}</dt>
+        <dd>
+          <ul class="tech-list">
+            @for (tech of project.technologies; track tech) {
+              <li class="tech">{{ tech }}</li>
+            }
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <!-- Portada -->
+    @if (project.coverImage) {
+      <img class="cover" [src]="project.coverImage" [alt]="i18n.localize(project.title)" />
+    } @else {
+      <div class="cover cover-pending">{{ i18n.t('projects.screenshotPending') }}</div>
+    }
+
+    <!-- Caso de estudio -->
+    <div class="sections">
+      <section class="section">
+        <h2 class="section-title">{{ i18n.t('projects.problem') }}</h2>
+        <p>{{ i18n.localize(project.problem) }}</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">{{ i18n.t('projects.solution') }}</h2>
+        <p>{{ i18n.localize(project.solution) }}</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">{{ i18n.t('projects.features') }}</h2>
+        <ul class="bullets">
+          @for (item of i18n.localize(project.features); track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      @if (project.challenges; as challenges) {
+        <section class="section">
+          <h2 class="section-title">{{ i18n.t('projects.challenges') }}</h2>
+          <ul class="bullets">
+            @for (item of i18n.localize(challenges); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (project.results; as results) {
+        <section class="section">
+          <h2 class="section-title">{{ i18n.t('projects.results') }}</h2>
+          <ul class="bullets">
+            @for (item of i18n.localize(results); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (project.nextSteps; as nextSteps) {
+        <section class="section">
+          <h2 class="section-title">{{ i18n.t('projects.nextSteps') }}</h2>
+          <ul class="bullets">
+            @for (item of i18n.localize(nextSteps); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    <!-- Galería -->
+    <section class="gallery-section">
+      <h2 class="section-title">{{ i18n.t('projects.gallery') }}</h2>
+      @if (project.gallery.length > 0) {
+        <ul class="gallery">
+          @for (image of project.gallery; track image.src) {
+            <li>
+              <figure class="shot">
+                <a [href]="image.src" target="_blank" rel="noopener">
+                  <img [src]="image.src" [alt]="i18n.localize(image.caption)" loading="lazy" />
+                </a>
+                <figcaption>{{ i18n.localize(image.caption) }}</figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">{{ i18n.t('projects.galleryPending') }}</p>
+      }
+    </section>
+
+    <!-- Enlaces -->
+    @if (project.links.length > 0 || project.codeOnRequest) {
+      <section class="links-section">
+        <h2 class="section-title">{{ i18n.t('projects.links') }}</h2>
+        <div class="links">
+          @for (link of project.links; track link.url) {
+            <a class="btn" [href]="link.url" target="_blank" rel="noopener">
+              <app-icon [name]="linkIcon(link)" [size]="18" />
+              {{ linkLabel(link) }}
+            </a>
+          }
+          @if (project.codeOnRequest) {
+            <div class="on-request">
+              <app-icon name="lock" [size]="18" />
+              <div class="stack-tight">
+                <span class="on-request-title">{{ i18n.t('projects.codeOnRequest') }}</span>
+                <span class="muted small">{{ i18n.t('projects.codeOnRequestText') }}</span>
+              </div>
+              <a routerLink="/contact" class="text-link">{{ i18n.t('projects.contact') }} →</a>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </article>
+} @else {
+  <section class="not-found">
+    <h1 class="title">{{ i18n.t('projects.notFoundTitle') }}</h1>
+    <p class="lead">{{ i18n.t('projects.notFoundText') }}</p>
+    <a routerLink="/projects" class="back">
+      <app-icon name="arrow-left" [size]="16" [strokeWidth]="2" />
+      {{ i18n.t('projects.back') }}
+    </a>
+  </section>
+}

@@ -7,7 +7,6 @@
   gap: $bento-gap;
 }
 
-
 .tile {
   display: flex;
   flex-direction: column;
@@ -38,7 +37,6 @@
 .spaced {
   justify-content: space-between;
 }
-
 
 .label {
   font-family: $font-mono;
@@ -95,7 +93,6 @@
   font-weight: 600;
   line-height: 1.35;
 }
-
 
 .featured {
   grid-column: span 2;
@@ -169,7 +166,6 @@
   background: var(--chip);
 }
 
-
 .about-text {
   font-family: $font-display;
   font-size: 22px;
@@ -177,7 +173,6 @@
   line-height: 1.35;
   letter-spacing: $ls-heading;
 }
-
 
 .experience-list {
   margin: 0;
@@ -210,7 +205,6 @@
   font-weight: 600;
 }
 
-
 .skill-groups {
   display: flex;
   flex-direction: column;
@@ -239,13 +233,73 @@
   border: 1px solid var(--border);
 }
 
+.rotating {
+  position: relative;
+  animation: rotate-in 0.5s $ease backwards;
+  transition:
+    transform $dur-base $ease,
+    border-color $dur-base $ease;
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--ring);
+  }
+}
+
+@keyframes rotate-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 .project-title {
   font-family: $font-display;
   font-size: 19px;
   font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
 }
 
+.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.pause-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-md;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+}
 
 .all-projects {
   flex-direction: row;
@@ -274,8 +328,14 @@
 }
 
 @include reduced-motion {
-  .tile-link:hover {
+  .tile-link:hover,
+  .rotating:hover,
+  .rotating:focus-within {
     transform: none;
+  }
+
+  .rotating {
+    animation: none;
   }
 }
 

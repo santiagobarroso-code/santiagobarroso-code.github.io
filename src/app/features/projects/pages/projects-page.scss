@@ -1,0 +1,53 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+  padding-bottom: $space-22;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-bottom: $space-8;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: $radius-pill;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color $dur-fast $ease,
+    border-color $dur-fast $ease,
+    background $dur-fast $ease;
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  &.is-active {
+    color: var(--violet);
+    border-color: var(--ring);
+    background: var(--chip);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: $bento-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}

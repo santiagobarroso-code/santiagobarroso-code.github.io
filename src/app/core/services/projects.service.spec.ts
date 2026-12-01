@@ -21,4 +21,22 @@ describe('ProjectsService', () => {
   it('returns undefined for an unknown slug', () => {
     expect(service.getBySlug('does-not-exist')).toBeUndefined();
   });
+
+  it('excludes the main featured project from the rotating list', () => {
+    const main = service.getFeatured()[0];
+    expect(service.getOthers()).not.toContain(main);
+    expect(service.getOthers().length).toBe(service.getAll().length - 1);
+  });
+
+  it('filters projects by category', () => {
+    const mobile = service.getByCategory('mobile');
+    expect(mobile.length).toBeGreaterThan(0);
+    expect(mobile.every((project) => project.categories.includes('mobile'))).toBe(true);
+    expect(service.getByCategory('all').length).toBe(service.getAll().length);
+  });
+
+  it('uses unique slugs', () => {
+    const slugs = service.getAll().map((project) => project.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
 });

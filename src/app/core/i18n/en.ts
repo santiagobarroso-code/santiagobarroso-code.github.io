@@ -1,6 +1,5 @@
 import { Translations } from './es';
 
-/** Textos de la interfaz en inglés. Debe tener las mismas claves que es.ts. */
 export const en: Translations = {
   a11y: {
     skipToContent: 'Skip to content',
@@ -11,6 +10,8 @@ export const en: Translations = {
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
     summary: 'Summary',
+    pauseRotation: 'Pause the project rotation',
+    playRotation: 'Resume the project rotation',
   },
   nav: {
     home: 'Home',
@@ -24,6 +25,7 @@ export const en: Translations = {
     backend: 'Backend',
     fullstack: 'Full Stack',
     mobile: 'Mobile',
+    ai: 'AI / ML',
     devops: 'DevOps',
   },
   home: {
@@ -60,6 +62,36 @@ export const en: Translations = {
       text: 'Open to Software Developer and Full Stack roles.',
       button: 'Go to contact',
     },
+  },
+  projects: {
+    title: 'Projects',
+    lead: 'Academic, social service and independent projects. Each one has its case study.',
+    filterLabel: 'Filter by category',
+    all: 'All',
+    viewCase: 'View case study',
+    screenshotPending: '[PENDING: screenshot]',
+    back: 'All projects',
+    role: 'My role',
+    period: 'Period',
+    present: 'Present',
+    technologies: 'Technologies',
+    problem: 'The problem',
+    solution: 'The solution',
+    features: 'Features',
+    challenges: 'Challenges',
+    results: 'Results',
+    nextSteps: 'Next step',
+    gallery: 'Gallery',
+    galleryPending: 'Screenshots for this project will be added soon.',
+    links: 'Links',
+    code: 'View code',
+    demo: 'View demo',
+    store: 'View on Google Play',
+    codeOnRequest: 'Code available on request',
+    codeOnRequestText: 'The repository is private. If you want to review it, write to me.',
+    contact: 'Go to contact',
+    notFoundTitle: 'Project not found',
+    notFoundText: 'This project does not exist or its address changed.',
   },
   about: {
     title: 'About me',

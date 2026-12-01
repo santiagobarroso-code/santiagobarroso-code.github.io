@@ -5,12 +5,16 @@ export type IconName =
   | 'moon'
   | 'menu'
   | 'x'
+  | 'arrow-left'
   | 'arrow-right'
   | 'arrow-up-right'
   | 'download'
   | 'github'
   | 'linkedin'
-  | 'mail';
+  | 'mail'
+  | 'pause'
+  | 'play'
+  | 'lock';
 
 @Component({
   selector: 'app-icon',
@@ -48,6 +52,9 @@ export type IconName =
         @case ('x') {
           <path d="M18 6 6 18M6 6l12 12" />
         }
+        @case ('arrow-left') {
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        }
         @case ('arrow-right') {
           <path d="M5 12h14M12 5l7 7-7 7" />
         }
@@ -69,6 +76,17 @@ export type IconName =
         @case ('mail') {
           <rect width="20" height="16" x="2" y="4" rx="2" />
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        }
+        @case ('pause') {
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+        }
+        @case ('play') {
+          <path d="M6 3v18l15-9-15-9Z" />
+        }
+        @case ('lock') {
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         }
       }
     </svg>

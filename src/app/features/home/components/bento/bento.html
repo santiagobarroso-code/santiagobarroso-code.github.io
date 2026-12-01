@@ -1,5 +1,5 @@
 <section class="bento" [attr.aria-label]="i18n.t('a11y.summary')">
-  <!-- 1. Proyecto destacado (2 columnas × 3 filas) -->
+  <!-- 1. Proyecto destacado  -->
   @if (mainProject; as project) {
     <a class="tile tile-link featured" [routerLink]="['/projects', project.slug]">
       <div class="featured-top">
@@ -78,15 +78,36 @@
     </div>
   </div>
 
-  <!-- 7 y 8. Proyectos 02 y 03 (solo si existen) -->
-  @for (project of otherProjects; track project.id; let i = $index) {
-    <a class="tile tile-link spaced" [routerLink]="['/projects', project.slug]">
-      <span class="label">{{ i18n.t('home.bento.projectLabel') }} {{ projectNumber(i) }}</span>
-      <div class="stack-tight">
-        <span class="project-title">{{ i18n.localize(project.title) }}</span>
-        <span class="muted small">{{ i18n.localize(project.summary) }}</span>
+  <!-- 7 y 8. Proyectos que rotan (cambian cada 7 s; se pausan con el cursor, el foco o el botón) -->
+  @for (project of visibleProjects(); track project.id; let first = $first) {
+    <div
+      class="tile spaced rotating"
+      (mouseenter)="setHovering(true)"
+      (mouseleave)="setHovering(false)"
+      (focusin)="setHovering(true)"
+      (focusout)="setHovering(false)"
+    >
+      <div class="row-between">
+        <span class="label">{{ i18n.t('home.bento.projectLabel') }} {{ projectNumber(project) }}</span>
+        @if (first && canRotate()) {
+          <button
+            type="button"
+            class="pause-btn"
+            [attr.aria-label]="userPaused() ? i18n.t('a11y.playRotation') : i18n.t('a11y.pauseRotation')"
+            [attr.aria-pressed]="userPaused()"
+            (click)="togglePause()"
+          >
+            <app-icon [name]="userPaused() ? 'play' : 'pause'" [size]="14" [strokeWidth]="2" />
+          </button>
+        }
       </div>
-    </a>
+      <div class="stack-tight">
+        <a class="project-title stretched" [routerLink]="['/projects', project.slug]">
+          {{ i18n.localize(project.title) }}
+        </a>
+        <span class="muted small clamp-2">{{ i18n.localize(project.summary) }}</span>
+      </div>
+    </div>
   }
 
   <!-- 9. Ver todos los proyectos -->

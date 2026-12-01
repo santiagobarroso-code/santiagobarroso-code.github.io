@@ -1,0 +1,31 @@
+<a class="card" [routerLink]="['/projects', project().slug]">
+  @if (project().coverImage) {
+    <img class="cover" [src]="project().coverImage" [alt]="i18n.localize(project().title)" loading="lazy" />
+  } @else {
+    <div class="cover cover-pending">{{ i18n.t('projects.screenshotPending') }}</div>
+  }
+
+  <div class="body">
+    <div class="meta">
+      <span class="category">{{ categoryLabel() }}</span>
+      <span class="type">{{ i18n.localize(project().type) }}</span>
+    </div>
+
+    <h2 class="title">{{ i18n.localize(project().title) }}</h2>
+    <p class="summary">{{ i18n.localize(project().summary) }}</p>
+
+    <ul class="tech-list">
+      @for (tech of visibleTech(); track tech) {
+        <li class="tech">{{ tech }}</li>
+      }
+      @if (hiddenTechCount() > 0) {
+        <li class="tech tech-more">+{{ hiddenTechCount() }}</li>
+      }
+    </ul>
+
+    <span class="view">
+      {{ i18n.t('projects.viewCase') }}
+      <app-icon name="arrow-right" [size]="16" [strokeWidth]="2" />
+    </span>
+  </div>
+</a>

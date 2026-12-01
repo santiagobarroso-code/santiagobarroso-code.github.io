@@ -1,0 +1,21 @@
+<app-page-header path="/projects" [title]="i18n.t('projects.title')" [lead]="i18n.t('projects.lead')" />
+
+<div class="filters" role="group" [attr.aria-label]="i18n.t('projects.filterLabel')">
+  @for (filter of filters; track filter) {
+    <button
+      type="button"
+      class="chip"
+      [class.is-active]="selected() === filter"
+      [attr.aria-pressed]="selected() === filter"
+      (click)="select(filter)"
+    >
+      {{ filterLabel(filter) }}
+    </button>
+  }
+</div>
+
+<ul class="grid">
+  @for (project of projects(); track project.id) {
+    <li><app-project-card [project]="project" /></li>
+  }
+</ul>
