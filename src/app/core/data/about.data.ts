@@ -14,6 +14,12 @@ export interface Education {
   courses: Localized<string[]>;
 }
 
+export interface WorkflowStep {
+  id: string;
+  title: Localized;
+  description: Localized;
+}
+
 export interface SpokenLanguage {
   name: Localized;
   level: Localized;
@@ -65,6 +71,58 @@ export const ABOUT = {
       },
     },
   ] satisfies Specialty[],
+
+
+  workflow: [
+    {
+      id: 'requirements',
+      title: { es: 'Entender los requisitos', en: 'Understand the requirements' },
+      description: {
+        es: 'Reviso qué se necesita implementar antes de escribir código.',
+        en: 'I review what needs to be built before writing any code.',
+      },
+    },
+    {
+      id: 'research',
+      title: { es: 'Investigar y proponer', en: 'Research and propose' },
+      description: {
+        es: 'Investigo opciones, preparo propuestas y hago maquetas de la solución.',
+        en: 'I research options, prepare proposals and make mockups of the solution.',
+      },
+    },
+    {
+      id: 'scope',
+      title: { es: 'Definir dónde trabajo', en: 'Define my part' },
+      description: {
+        es: 'Defino en qué parte del sistema voy a trabajar: frontend, backend o full stack.',
+        en: 'I define which part of the system I will work on: frontend, backend or full stack.',
+      },
+    },
+    {
+      id: 'build',
+      title: { es: 'Implementar y probar en el camino', en: 'Build and test as I go' },
+      description: {
+        es: 'Desarrollo por partes y pruebo cada botón y cada petición al backend, por ejemplo con Postman.',
+        en: 'I build step by step and test every button and every backend request, for example with Postman.',
+      },
+    },
+    {
+      id: 'break',
+      title: { es: 'Intentar romperlo', en: 'Try to break it' },
+      description: {
+        es: 'Hago pruebas buscando romper lo que construí, encuentro errores y los corrijo.',
+        en: 'I test the app trying to break it, find bugs and fix them.',
+      },
+    },
+    {
+      id: 'release',
+      title: { es: 'Revisar y publicar', en: 'Review and release' },
+      description: {
+        es: 'Reviso cómo se ve en distintas pantallas y lo publico.',
+        en: 'I check how it looks on different screens and release it.',
+      },
+    },
+  ] satisfies WorkflowStep[],
 
   education: {
     degree: {

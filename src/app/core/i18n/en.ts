@@ -65,6 +65,7 @@ export const en: Translations = {
     title: 'About me',
     lead: 'Who I am, what I specialize in and the technologies I work with.',
     profileTitle: 'Profile',
+    workflowTitle: 'How I work',
     specialtiesTitle: 'Areas of expertise',
     educationTitle: 'Education',
     coursesLabel: 'Relevant coursework',

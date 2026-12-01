@@ -63,6 +63,7 @@ export const es = {
     title: 'Sobre mí',
     lead: 'Quién soy, en qué me especializo y con qué tecnologías trabajo.',
     profileTitle: 'Perfil',
+    workflowTitle: 'Cómo trabajo',
     specialtiesTitle: 'Áreas de especialización',
     educationTitle: 'Formación',
     coursesLabel: 'Cursos relevantes',

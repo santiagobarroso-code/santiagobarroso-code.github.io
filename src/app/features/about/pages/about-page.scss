@@ -146,3 +146,19 @@
   justify-content: space-between;
   align-items: center;
 }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $bento-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-number {
+  font-family: $font-mono;
+  font-size: $fs-small;
+  font-weight: 500;
+  color: var(--violet);
+}

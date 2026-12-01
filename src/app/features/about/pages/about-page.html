@@ -28,6 +28,20 @@
     </ul>
   </section>
 
+  <!-- Cómo trabajo -->
+  <section class="section" aria-labelledby="about-workflow">
+    <h2 id="about-workflow" class="section-title">{{ i18n.t('about.workflowTitle') }}</h2>
+    <ol class="steps">
+      @for (step of about.workflow; track step.id; let i = $index) {
+        <li class="card step">
+          <span class="step-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3 class="card-title">{{ i18n.localize(step.title) }}</h3>
+          <p class="muted">{{ i18n.localize(step.description) }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
   <!-- Formación -->
   <section class="section" aria-labelledby="about-education">
     <h2 id="about-education" class="section-title">{{ i18n.t('about.educationTitle') }}</h2>
