@@ -7,10 +7,11 @@ import { I18nService } from '../../../core/services/i18n.service';
 import { ProjectsService } from '../../../core/services/projects.service';
 import { formatMonthYear } from '../../../core/utils/date-format';
 import { Icon, IconName } from '../../../shared/components/icon/icon';
+import { ImageViewer } from '../../../shared/components/image-viewer/image-viewer';
 
 @Component({
   selector: 'app-project-detail-page',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, ImageViewer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-detail-page.html',
   styleUrl: './project-detail-page.scss',

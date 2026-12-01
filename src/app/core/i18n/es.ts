@@ -11,6 +11,10 @@ export const es = {
     summary: 'Resumen',
     pauseRotation: 'Pausar el cambio de proyectos',
     playRotation: 'Reanudar el cambio de proyectos',
+    enlargeImage: 'Ampliar imagen',
+    closeImage: 'Cerrar imagen',
+    previousImage: 'Imagen anterior',
+    nextImage: 'Imagen siguiente',
   },
   nav: {
     home: 'Inicio',

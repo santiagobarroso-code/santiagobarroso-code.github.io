@@ -12,6 +12,10 @@ export const en: Translations = {
     summary: 'Summary',
     pauseRotation: 'Pause the project rotation',
     playRotation: 'Resume the project rotation',
+    enlargeImage: 'Enlarge image',
+    closeImage: 'Close image',
+    previousImage: 'Previous image',
+    nextImage: 'Next image',
   },
   nav: {
     home: 'Home',

@@ -41,7 +41,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: top;
+  object-position: left top; // en capturas anchas se conserva el menú lateral
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }

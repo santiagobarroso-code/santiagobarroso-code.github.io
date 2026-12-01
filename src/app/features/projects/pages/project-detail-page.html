@@ -105,17 +105,23 @@
       <h2 class="section-title">{{ i18n.t('projects.gallery') }}</h2>
       @if (project.gallery.length > 0) {
         <ul class="gallery">
-          @for (image of project.gallery; track image.src) {
+          @for (image of project.gallery; track image.src; let i = $index) {
             <li>
               <figure class="shot">
-                <a [href]="image.src" target="_blank" rel="noopener">
-                  <img [src]="image.src" [alt]="i18n.localize(image.caption)" loading="lazy" />
-                </a>
+                <button
+                  type="button"
+                  class="shot-btn"
+                  [attr.aria-label]="i18n.t('a11y.enlargeImage') + ': ' + i18n.localize(image.caption)"
+                  (click)="viewer.open(i)"
+                >
+                  <img [src]="image.src" alt="" loading="lazy" />
+                </button>
                 <figcaption>{{ i18n.localize(image.caption) }}</figcaption>
               </figure>
             </li>
           }
         </ul>
+        <app-image-viewer #viewer [images]="project.gallery" />
       } @else {
         <p class="muted">{{ i18n.t('projects.galleryPending') }}</p>
       }

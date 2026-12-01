@@ -125,6 +125,7 @@
   border-radius: $radius-xl;
   border: 1px solid var(--border);
   object-fit: cover;
+  object-position: left top;
 }
 
 .cover-pending {
@@ -239,6 +240,7 @@
   transition:
     transform $dur-base $ease,
     border-color $dur-base $ease;
+
   &:hover,
   &:focus-within {
     transform: translateY(-3px);

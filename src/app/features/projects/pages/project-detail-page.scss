@@ -127,9 +127,9 @@
 .cover {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
+  max-height: 640px;
+  object-fit: contain;
   border-radius: $radius-tile;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -139,11 +139,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 16 / 9;
   font-family: $font-mono;
   font-size: $fs-small;
   color: var(--muted);
 }
-
 
 .sections {
   display: flex;
@@ -183,7 +183,6 @@
   }
 }
 
-
 .gallery-section,
 .links-section {
   display: flex;
@@ -208,25 +207,50 @@
   gap: $space-2;
   margin: 0;
 
+  figcaption {
+    font-size: $fs-small;
+    color: var(--muted);
+  }
+}
+
+
+.shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: zoom-in;
+  transition:
+    transform $dur-base $ease,
+    border-color $dur-base $ease,
+    box-shadow $dur-base $ease;
+
   img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-    border-radius: $radius-xl;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    transition: border-color $dur-fast $ease;
+    object-fit: contain;
   }
 
-  a:hover img {
+  &:hover,
+  &:focus-visible {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.04);
     border-color: var(--ring);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   }
 
-  figcaption {
-    font-size: $fs-small;
-    color: var(--muted);
+  @include reduced-motion {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
   }
 }
 

@@ -1,0 +1,33 @@
+<dialog
+  #dialog
+  class="viewer"
+  [attr.aria-label]="current() ? i18n.localize(current().caption) : null"
+  (click)="onDialogClick($event)"
+  (keydown)="onKeydown($event)"
+  (close)="onClose()"
+>
+  <button type="button" class="icon-btn close" [attr.aria-label]="i18n.t('a11y.closeImage')" (click)="close()">
+    <app-icon name="x" [size]="20" [strokeWidth]="2" />
+  </button>
+
+  @if (current(); as image) {
+    <figure class="frame">
+      <img class="image" [src]="image.src" [alt]="i18n.localize(image.caption)" />
+      <figcaption class="caption">
+        <span>{{ i18n.localize(image.caption) }}</span>
+        @if (images().length > 1) {
+          <span class="counter">{{ counter() }}</span>
+        }
+      </figcaption>
+    </figure>
+  }
+
+  @if (images().length > 1) {
+    <button type="button" class="icon-btn nav prev" [attr.aria-label]="i18n.t('a11y.previousImage')" (click)="previous()">
+      <app-icon name="arrow-left" [size]="20" [strokeWidth]="2" />
+    </button>
+    <button type="button" class="icon-btn nav next" [attr.aria-label]="i18n.t('a11y.nextImage')" (click)="next()">
+      <app-icon name="arrow-right" [size]="20" [strokeWidth]="2" />
+    </button>
+  }
+</dialog>
