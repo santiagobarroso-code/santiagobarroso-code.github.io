@@ -52,11 +52,18 @@
       </div>
       <p class="muted">{{ about.education.school }} · {{ i18n.localize(about.education.location) }}</p>
       <p class="label">{{ i18n.t('about.coursesLabel') }}</p>
-      <ul class="chip-list">
-        @for (course of i18n.localize(about.education.courses); track course) {
-          <li class="pill">{{ course }}</li>
+      <div class="course-groups">
+        @for (group of about.education.courseGroups; track group.id) {
+          <div class="skill-row">
+            <span class="skill-label">{{ i18n.localize(group.label) }}</span>
+            <ul class="chip-list">
+              @for (course of i18n.localize(group.courses); track course) {
+                <li class="pill">{{ course }}</li>
+              }
+            </ul>
+          </div>
         }
-      </ul>
+      </div>
     </div>
   </section>
 

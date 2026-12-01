@@ -124,8 +124,14 @@
   gap: $space-2 $space-4;
 }
 
+.course-groups {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
 .skill-label {
-  width: 110px;
+  width: 150px;
   font-family: $font-mono;
   font-size: 12px;
   font-weight: 500;

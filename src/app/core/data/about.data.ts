@@ -6,12 +6,18 @@ export interface Specialty {
   description: Localized;
 }
 
+export interface CourseGroup {
+  id: string;
+  label: Localized;
+  courses: Localized<string[]>;
+}
+
 export interface Education {
   degree: Localized;
   school: string;
   status: Localized;
   location: Localized;
-  courses: Localized<string[]>;
+  courseGroups: CourseGroup[];
 }
 
 export interface WorkflowStep {
@@ -132,32 +138,111 @@ export const ABOUT = {
     school: 'Universidad de las Américas Puebla (UDLAP)',
     status: { es: 'Egresado, junio 2026', en: 'Graduated, June 2026' },
     location: { es: 'Puebla, México', en: 'Puebla, Mexico' },
-    courses: {
-      es: [
-        'Estructuras de Datos',
-        'Bases de Datos Avanzadas',
-        'Ingeniería de Software',
-        'Sistemas Distribuidos',
-        'Aprendizaje Automático',
-        'Visión Computacional',
-        'Inteligencia Artificial',
-        'Seguridad Informática',
-        'Desarrollo de Apps Móviles',
-        'Interacción Humano-Computadora',
-      ],
-      en: [
-        'Data Structures',
-        'Advanced Databases',
-        'Software Engineering',
-        'Distributed Systems',
-        'Machine Learning',
-        'Computer Vision',
-        'Artificial Intelligence',
-        'Information Security',
-        'Mobile App Development',
-        'Human-Computer Interaction',
-      ],
-    },
+    courseGroups: [
+      {
+        id: 'software',
+        label: { es: 'Programación y software', en: 'Programming and software' },
+        courses: {
+          es: [
+            'Algoritmos y Programación',
+            'Programación Orientada a Objetos',
+            'Estructuras de Datos',
+            'Ingeniería de Software',
+            'Diseño y Gestión de Sistemas',
+            'Desarrollo de Aplicaciones Móviles',
+            'Teoría de la Computación',
+          ],
+          en: [
+            'Algorithms and Programming',
+            'Object-Oriented Programming',
+            'Data Structures',
+            'Software Engineering',
+            'Systems Design and Management',
+            'Mobile App Development',
+            'Theory of Computation',
+          ],
+        },
+      },
+      {
+        id: 'data-ai',
+        label: { es: 'Datos e IA', en: 'Data and AI' },
+        courses: {
+          es: [
+            'Bases de Datos',
+            'Bases de Datos Avanzadas',
+            'Inteligencia Artificial',
+            'Aprendizaje Automático',
+            'Visión Artificial',
+            'Cómputo en la Nube y Datos Masivos',
+          ],
+          en: [
+            'Databases',
+            'Advanced Databases',
+            'Artificial Intelligence',
+            'Machine Learning',
+            'Computer Vision',
+            'Cloud Computing and Big Data',
+          ],
+        },
+      },
+      {
+        id: 'systems',
+        label: { es: 'Sistemas e infraestructura', en: 'Systems and infrastructure' },
+        courses: {
+          es: [
+            'Arquitecturas Computacionales',
+            'Sistemas Operativos',
+            'Redes y Telecomunicaciones',
+            'Sistemas Distribuidos',
+            'Seguridad Informática',
+            'Sistemas Embebidos',
+            'Diseño Digital',
+            'Circuitos Eléctricos',
+          ],
+          en: [
+            'Computer Architecture',
+            'Operating Systems',
+            'Networks and Telecommunications',
+            'Distributed Systems',
+            'Information Security',
+            'Embedded Systems',
+            'Digital Design',
+            'Electric Circuits',
+          ],
+        },
+      },
+      {
+        id: 'interfaces',
+        label: { es: 'Interfaces y gráficos', en: 'Interfaces and graphics' },
+        courses: {
+          es: ['Interacción Humano-Computadora', 'Graficación y Videojuegos'],
+          en: ['Human-Computer Interaction', 'Computer Graphics and Video Games'],
+        },
+      },
+      {
+        id: 'math',
+        label: { es: 'Matemáticas', en: 'Mathematics' },
+        courses: {
+          es: [
+            'Matemáticas Discretas',
+            'Álgebra Lineal',
+            'Cálculo I y II',
+            'Ecuaciones Diferenciales Ordinarias',
+            'Análisis Numérico',
+            'Probabilidad y Estadística',
+          ],
+          en: [
+            'Discrete Mathematics',
+            'Linear Algebra',
+            'Calculus I and II',
+            'Ordinary Differential Equations',
+            'Numerical Analysis',
+            'Probability and Statistics',
+          ],
+        },
+      },
+    ],
+
   } satisfies Education,
 
   languages: [
