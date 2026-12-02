@@ -336,7 +336,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile', 'fullstack'],
     technologies: ['Kotlin', 'Google Maps SDK', 'Firebase', 'Cloud Functions (Node.js)', 'HTML/CSS/JavaScript', 'Netlify'],
-    coverImage: '', // [PENDIENTE: captura] → public/projects/petrescue/cover.webp
+    coverImage: 'projects/petrescue/cover.webp',
     featured: false,
     type: { es: 'Proyecto académico en equipo de 2', en: 'Academic project, team of 2' },
     context: { es: 'Temas Selectos 2, UDLAP', en: 'Selected Topics 2 course, UDLAP' },
@@ -351,8 +351,8 @@ export const PROJECTS: Project[] = [
       en: 'Help the Puebla community report and find lost or abandoned pets.',
     },
     solution: {
-      es: 'Una app Android y un sitio web que comparten el mismo backend en Firebase, con funciones en la nube que avisan a los usuarios cuando hay un reporte nuevo.',
-      en: 'An Android app and a website that share the same Firebase backend, with cloud functions that notify users when there is a new report.',
+      es: 'Una app Android y un sitio web conectados a Firebase, con funciones en la nube que avisan a los usuarios cuando hay un reporte nuevo.',
+      en: 'An Android app and a website connected to Firebase, with cloud functions that notify users when there is a new report.',
     },
     features: {
       es: [
@@ -368,7 +368,29 @@ export const PROJECTS: Project[] = [
         '3 Cloud Functions that send automatic push notifications in batches of 500.',
       ],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: 'projects/petrescue/01.webp',
+        caption: {
+          es: 'Página de inicio del sitio web. Las cifras y funciones que muestra son texto de ejemplo.',
+          en: 'Website home page. The numbers and features it shows are sample text.',
+        },
+      },
+      {
+        src: 'projects/petrescue/02.webp',
+        caption: {
+          es: 'Inicio de sesión y panel "Mis mascotas" del sitio web.',
+          en: 'Sign in and "My pets" panel on the website.',
+        },
+      },
+      {
+        src: 'projects/petrescue/03.webp',
+        caption: {
+          es: 'Inicio de sesión de la app Android y registro de una mascota en la versión móvil del sitio.',
+          en: 'Android app sign in and pet registration on the mobile version of the website.',
+        },
+      },
+    ],
     links: [
       {
         kind: 'code',
