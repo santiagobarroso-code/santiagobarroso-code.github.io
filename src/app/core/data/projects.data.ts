@@ -394,7 +394,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile', 'frontend'],
     technologies: ['Kotlin', 'Firebase Auth', 'Cloud Firestore', 'Python', 'CustomTkinter'],
-    coverImage: '', // [PENDIENTE: captura] → public/projects/sacu/cover.webp
+    coverImage: 'projects/sacu/cover.webp',
     featured: false,
     type: { es: 'Proyecto académico en equipo', en: 'Academic team project' },
     context: { es: 'Diseño y Gestión de Sistemas, UDLAP', en: 'Systems Design and Management course, UDLAP' },
@@ -428,7 +428,22 @@ export const PROJECTS: Project[] = [
         'Estimated wait time with a queuing model: (pending orders + 1) / 0.5 per minute.',
       ],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: 'projects/sacu/01.webp',
+        caption: {
+          es: 'Inicio de sesión, menú con pedidos en fila y tiempo de espera, carrito y resumen del pedido.',
+          en: 'Sign in, menu with orders in line and wait time, cart and order summary.',
+        },
+      },
+      {
+        src: 'projects/sacu/02.webp',
+        caption: {
+          es: 'Pago procesado con número de pedido, notificaciones, detalle del pedido y métodos de pago.',
+          en: 'Processed payment with order number, notifications, order detail and payment methods.',
+        },
+      },
+    ],
     links: [{ kind: 'code', url: 'https://github.com/santiagobarroso-code/SACU' }],
   },
 
