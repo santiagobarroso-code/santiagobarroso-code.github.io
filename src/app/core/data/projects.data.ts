@@ -12,7 +12,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['frontend', 'mobile'],
     technologies: ['Angular', 'TypeScript', 'Capacitor', 'Firebase Cloud Messaging', 'Vitest', 'Docker', 'Nginx', 'Spring Boot (API)'],
-    coverImage: '', 
+    coverImage: 'projects/gymtracker/cover.webp',
     featured: true,
     type: { es: 'Proyecto independiente en equipo', en: 'Independent team project' },
     context: { es: 'Disponible en Google Play', en: 'Available on Google Play' },
@@ -60,8 +60,38 @@ export const PROJECTS: Project[] = [
       es: ['Publicada en Google Play.', '91 archivos de pruebas con Vitest y despliegue con Docker + Nginx.'],
       en: ['Published on Google Play.', '91 Vitest test files and deployment with Docker + Nginx.'],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: 'projects/gymtracker/01.webp',
+        caption: {
+          es: 'Detalle del atleta: gráfica de peso en SVG hecha a mano, con la meta marcada.',
+          en: 'Athlete detail: hand-made SVG weight chart, with the goal marked.',
+        },
+      },
+      {
+        src: 'projects/gymtracker/02.webp',
+        caption: {
+          es: 'Interfaz del análisis semanal generado con IA.',
+          en: 'Interface for the AI-generated weekly analysis.',
+        },
+      },
+      {
+        src: 'projects/gymtracker/03.webp',
+        caption: {
+          es: 'Marca del gimnasio: al cambiar el color, toda la interfaz se actualiza y se revisa el contraste del texto.',
+          en: 'Gym branding: changing the color updates the whole interface and checks the text contrast.',
+        },
+      },
+      {
+        src: 'projects/gymtracker/04.webp',
+        caption: {
+          es: 'App del atleta en Android: rutina, progreso y peso.',
+          en: 'Athlete app on Android: routine, progress and weight.',
+        },
+      },
+    ],
     links: [
+      // [PENDIENTE] { kind: 'store', url: 'https://play.google.com/store/apps/details?id=...' },
     ],
   },
 
