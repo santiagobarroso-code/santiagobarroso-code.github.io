@@ -277,7 +277,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile'],
     technologies: ['Kotlin', 'MVVM', 'Hilt', 'Firebase Auth', 'Cloud Firestore', 'Biometric', 'Navigation Component'],
-    coverImage: '', // [PENDIENTE: captura] → public/projects/preventihome/cover.webp
+    coverImage: 'projects/preventihome/cover.webp',
     featured: false,
     type: { es: 'Proyecto académico individual', en: 'Individual academic project' },
     context: { es: 'Desarrollo de Aplicaciones Móviles, UDLAP', en: 'Mobile App Development course, UDLAP' },
@@ -306,7 +306,22 @@ export const PROJECTS: Project[] = [
         'MVVM architecture with Repositories, dependency injection with Hilt and StateFlow.',
       ],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: 'projects/preventihome/01.webp',
+        caption: {
+          es: 'Inicio de sesión (correo, huella y Google), inicio del paciente y ejercicios filtrados por patología.',
+          en: 'Sign in (email, fingerprint and Google), patient home and exercises filtered by condition.',
+        },
+      },
+      {
+        src: 'projects/preventihome/02.webp',
+        caption: {
+          es: 'Citas pendientes y panel del fisioterapeuta, y panel del administrador con la gestión de usuarios.',
+          en: 'Pending appointments and physiotherapist panel, and admin panel with user management.',
+        },
+      },
+    ],
     links: [{ kind: 'code', url: 'https://github.com/santiagobarroso-code/PreventiHome' }],
   },
 
