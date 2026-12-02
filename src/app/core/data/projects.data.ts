@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['frontend', 'fullstack'],
     technologies: ['Angular', 'TypeScript', 'Figma', 'Django REST Framework', 'JWT', 'MySQL', 'Stripe'],
-    coverImage: '', 
+    coverImage: 'projects/sialico/cover.webp',
     featured: false,
     type: { es: 'Servicio social · Proyecto en equipo', en: 'Social service · Team project' },
     context: { es: 'Digital Makerspace, UDLAP', en: 'Digital Makerspace, UDLAP' },
@@ -144,7 +144,32 @@ export const PROJECTS: Project[] = [
       es: ['Llevar el diseño de Figma a código: primero a HTML/CSS y después a componentes de Angular conectados a la API.'],
       en: ['Taking the Figma design to code: first to HTML/CSS and then to Angular components connected to the API.'],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: 'projects/sialico/01.webp',
+        caption: { es: 'Inicio de sesión.', en: 'Sign in.' },
+      },
+      {
+        src: 'projects/sialico/02.webp',
+        caption: { es: 'Detalle de un proyecto con sus productos y filtros por estado y categoría.', en: 'Project detail with its products and filters by status and category.' },
+      },
+      {
+        src: 'projects/sialico/03.webp',
+        caption: { es: 'Estado de una etiqueta enviada a revisión.', en: 'Status of a label sent for review.' },
+      },
+      {
+        src: 'projects/sialico/04.webp',
+        caption: { es: 'Panel del administrador con la cola de etiquetas por revisar.', en: 'Admin panel with the queue of labels to review.' },
+      },
+      {
+        src: 'projects/sialico/05.webp',
+        caption: { es: 'Gestión de usuarios con búsqueda y filtros.', en: 'User management with search and filters.' },
+      },
+      {
+        src: 'projects/sialico/06.webp',
+        caption: { es: 'Notificaciones del cliente por categoría.', en: 'Client notifications by category.' },
+      },
+    ],
     links: [],
     codeOnRequest: true,
   },
@@ -252,7 +277,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile'],
     technologies: ['Kotlin', 'MVVM', 'Hilt', 'Firebase Auth', 'Cloud Firestore', 'Biometric', 'Navigation Component'],
-    coverImage: '', 
+    coverImage: '', // [PENDIENTE: captura] → public/projects/preventihome/cover.webp
     featured: false,
     type: { es: 'Proyecto académico individual', en: 'Individual academic project' },
     context: { es: 'Desarrollo de Aplicaciones Móviles, UDLAP', en: 'Mobile App Development course, UDLAP' },
@@ -296,7 +321,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile', 'fullstack'],
     technologies: ['Kotlin', 'Google Maps SDK', 'Firebase', 'Cloud Functions (Node.js)', 'HTML/CSS/JavaScript', 'Netlify'],
-    coverImage: '', 
+    coverImage: '', // [PENDIENTE: captura] → public/projects/petrescue/cover.webp
     featured: false,
     type: { es: 'Proyecto académico en equipo de 2', en: 'Academic project, team of 2' },
     context: { es: 'Temas Selectos 2, UDLAP', en: 'Selected Topics 2 course, UDLAP' },
@@ -354,7 +379,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile', 'frontend'],
     technologies: ['Kotlin', 'Firebase Auth', 'Cloud Firestore', 'Python', 'CustomTkinter'],
-    coverImage: '', 
+    coverImage: '', // [PENDIENTE: captura] → public/projects/sacu/cover.webp
     featured: false,
     type: { es: 'Proyecto académico en equipo', en: 'Academic team project' },
     context: { es: 'Diseño y Gestión de Sistemas, UDLAP', en: 'Systems Design and Management course, UDLAP' },
@@ -403,7 +428,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile', 'frontend'],
     technologies: ['Kotlin', 'Firebase Auth', 'Cloud Firestore', 'ZXing (QR)', 'ViewPager2', 'Material Components'],
-    coverImage: '', 
+    coverImage: '', // [PENDIENTE: captura] → public/projects/lumina/cover.webp
     featured: false,
     type: { es: 'Proyecto académico en equipo de 4', en: 'Academic project, team of 4' },
     context: { es: 'Desarrollo de Aplicaciones Móviles, UDLAP', en: 'Mobile App Development course, UDLAP' },
