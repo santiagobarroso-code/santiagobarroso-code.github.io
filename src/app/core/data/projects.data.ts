@@ -443,7 +443,7 @@ export const PROJECTS: Project[] = [
     },
     categories: ['mobile', 'frontend'],
     technologies: ['Kotlin', 'Firebase Auth', 'Cloud Firestore', 'ZXing (QR)', 'ViewPager2', 'Material Components'],
-    coverImage: '', // [PENDIENTE: captura] → public/projects/lumina/cover.webp
+    coverImage: 'projects/lumina/cover.webp',
     featured: false,
     type: { es: 'Proyecto académico en equipo de 4', en: 'Academic project, team of 4' },
     context: { es: 'Desarrollo de Aplicaciones Móviles, UDLAP', en: 'Mobile App Development course, UDLAP' },
@@ -473,7 +473,29 @@ export const PROJECTS: Project[] = [
         'Admin panel: assign roles, create subjects and enroll students.',
       ],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: 'projects/lumina/01.webp',
+        caption: {
+          es: 'Inicio de sesión, inicio del alumno y su código QR del día.',
+          en: 'Sign in, student home and their QR code for the day.',
+        },
+      },
+      {
+        src: 'projects/lumina/02.webp',
+        caption: {
+          es: 'Horario semanal, calificaciones del alumno y el profesor tomando lista con QR.',
+          en: 'Weekly schedule, student grades and the teacher taking attendance with QR.',
+        },
+      },
+      {
+        src: 'projects/lumina/03.webp',
+        caption: {
+          es: 'Calificar alumnos (profesor), y asignar rol e inscribir en una materia (administrador).',
+          en: 'Grading students (teacher), and assigning roles and enrolling in a subject (admin).',
+        },
+      },
+    ],
     links: [{ kind: 'code', url: 'https://github.com/santiagobarroso-code/appLumina' }],
   },
 
