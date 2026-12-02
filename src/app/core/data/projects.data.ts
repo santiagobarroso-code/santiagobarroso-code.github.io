@@ -448,14 +448,14 @@ export const PROJECTS: Project[] = [
       es: [
         'Inicio de sesión con matrícula, solo para matrículas autorizadas.',
         'Menú en tiempo real, carrito y número de turno (fila virtual).',
-        'Seguimiento del pedido: Pendiente → En preparación → Listo → Entregado, con notificaciones en la app.',
+        'Seguimiento del pedido: Pendiente → Listo → Recogido, con notificaciones en la app.',
         'Pagos simulados con tarjetas de prueba (aprobada, sin fondos y rechazada).',
         'Tiempo de espera estimado con un modelo de colas: (pedidos pendientes + 1) / 0.5 por minuto.',
       ],
       en: [
         'Sign in with student ID, only for authorized IDs.',
         'Real-time menu, cart and turn number (virtual line).',
-        'Order tracking: Pending → Preparing → Ready → Delivered, with in-app notifications.',
+        'Order tracking: Pending → Ready → Picked up, with in-app notifications.',
         'Simulated payments with test cards (approved, no funds and declined).',
         'Estimated wait time with a queuing model: (pending orders + 1) / 0.5 per minute.',
       ],

@@ -96,7 +96,7 @@ export const en: Translations = {
     demo: 'View demo',
     store: 'View on Google Play',
     codeOnRequest: 'Code available on request',
-    codeOnRequestText: 'The repository is private. If you want to review it, write to me.',
+    codeOnRequestText: 'The code is not public. If you want to review it, write to me.',
     contact: 'Go to contact',
     notFoundTitle: 'Project not found',
     notFoundText: 'This project does not exist or its address changed.',

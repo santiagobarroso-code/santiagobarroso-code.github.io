@@ -95,7 +95,7 @@ export const es = {
     demo: 'Ver demo',
     store: 'Ver en Google Play',
     codeOnRequest: 'Código disponible bajo solicitud',
-    codeOnRequestText: 'El repositorio es privado. Si quieres revisarlo, escríbeme.',
+    codeOnRequestText: 'El código no es público. Si quieres revisarlo, escríbeme.',
     contact: 'Ir a contacto',
     notFoundTitle: 'Proyecto no encontrado',
     notFoundText: 'Este proyecto no existe o cambió de dirección.',
