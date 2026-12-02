@@ -1,0 +1,43 @@
+<section class="carousel" [attr.aria-label]="label()" [attr.aria-roledescription]="i18n.t('a11y.carousel')">
+  <div class="track" #track (scroll)="onScroll()">
+    @for (image of images(); track image.src; let i = $index) {
+      <figure class="slide">
+        <button
+          type="button"
+          class="shot"
+          [attr.aria-label]="i18n.t('a11y.enlargeImage') + ': ' + i18n.localize(image.caption)"
+          (click)="viewer.open(i)"
+        >
+          <img [src]="image.src" alt="" loading="lazy" />
+        </button>
+        <figcaption>{{ i18n.localize(image.caption) }}</figcaption>
+      </figure>
+    }
+  </div>
+
+  @if (images().length > 1) {
+    <div class="controls">
+      <button
+        type="button"
+        class="nav-btn"
+        [disabled]="isFirst()"
+        [attr.aria-label]="i18n.t('a11y.previousSlide')"
+        (click)="previous()"
+      >
+        <app-icon name="arrow-left" [size]="18" [strokeWidth]="2" />
+      </button>
+      <span class="counter" aria-live="polite">{{ counter() }}</span>
+      <button
+        type="button"
+        class="nav-btn"
+        [disabled]="isLast()"
+        [attr.aria-label]="i18n.t('a11y.nextSlide')"
+        (click)="next()"
+      >
+        <app-icon name="arrow-right" [size]="18" [strokeWidth]="2" />
+      </button>
+    </div>
+  }
+
+  <app-image-viewer #viewer [images]="images()" />
+</section>

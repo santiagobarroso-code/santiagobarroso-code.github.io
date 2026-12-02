@@ -2,7 +2,7 @@
 
 <ol class="timeline">
   @for (item of items; track item.id) {
-    <li class="entry" [class.is-current]="item.end === null">
+    <li class="entry" [class.is-current]="item.end === null" appReveal>
       <span class="dot" aria-hidden="true"></span>
 
       <article class="card">
@@ -42,6 +42,18 @@
             }
           </ul>
         </div>
+
+        @if (item.gallery; as gallery) {
+          @if (gallery.length > 0) {
+            <div class="gallery">
+              <span class="label">{{ i18n.t('experience.gallery') }}</span>
+              <app-image-carousel
+                [images]="gallery"
+                [label]="i18n.t('experience.galleryLabel') + ' ' + item.companyShort"
+              />
+            </div>
+          }
+        }
       </article>
     </li>
   }

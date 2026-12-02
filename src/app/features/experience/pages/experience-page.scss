@@ -28,6 +28,7 @@ $rail-x: 6px; // centro de la línea vertical
   position: relative;
 }
 
+// Punto: violeta para el puesto actual, gris para los anteriores
 .dot {
   position: absolute;
   top: 30px;
@@ -45,6 +46,7 @@ $rail-x: 6px; // centro de la línea vertical
   background: var(--violet);
 }
 
+// ---------- Tarjeta ----------
 .card {
   display: flex;
   flex-direction: column;
@@ -99,6 +101,7 @@ $rail-x: 6px; // centro de la línea vertical
   font-size: $fs-small;
 }
 
+// ---------- Etiquetas ----------
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -121,6 +124,7 @@ $rail-x: 6px; // centro de la línea vertical
   color: var(--violet);
 }
 
+// ---------- Responsabilidades ----------
 .responsibilities {
   display: flex;
   flex-direction: column;
@@ -134,6 +138,7 @@ $rail-x: 6px; // centro de la línea vertical
   }
 }
 
+// ---------- Tecnologías ----------
 .tech {
   display: flex;
   flex-direction: column;
@@ -165,6 +170,16 @@ $rail-x: 6px; // centro de la línea vertical
   padding: 5px 10px;
   border-radius: $radius-sm;
   background: var(--chip);
+}
+
+// ---------- Galería (carrusel) ----------
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  min-width: 0;
+  padding-top: $space-4;
+  border-top: 1px solid var(--border);
 }
 
 @include mobile {

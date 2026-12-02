@@ -1,4 +1,5 @@
 import { Localized } from './localized';
+import { ProjectImage } from './project';
 
 export interface Experience {
   id: string;
@@ -12,4 +13,5 @@ export interface Experience {
   context?: Localized;
   responsibilities: Localized<string[]>;
   technologies: string[];
+  gallery?: ProjectImage[];
 }

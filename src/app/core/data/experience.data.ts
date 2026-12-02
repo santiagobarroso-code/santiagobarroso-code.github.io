@@ -23,6 +23,7 @@ export const EXPERIENCE: Experience[] = [
       ],
     },
     technologies: ['Angular', 'Ionic', 'TypeScript', 'Odoo', 'TablePlus', 'Bitvise SSH', 'RealVNC Viewer'],
+    gallery: [],
   },
   {
     id: 'digital-makerspace',

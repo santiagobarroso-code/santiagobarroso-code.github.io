@@ -15,6 +15,9 @@ export const es = {
     closeImage: 'Cerrar imagen',
     previousImage: 'Imagen anterior',
     nextImage: 'Imagen siguiente',
+    previousSlide: 'Captura anterior',
+    nextSlide: 'Captura siguiente',
+    carousel: 'carrusel',
   },
   nav: {
     home: 'Inicio',
@@ -33,7 +36,8 @@ export const es = {
   },
   home: {
     hero: {
-      greeting: 'Hola, soy Santiago',
+      greeting: 'Hola, soy',
+      degree: 'Ingeniero en Sistemas Computacionales',
       role: 'Software Developer / Full Stack Developer',
       intro:
         'Desarrollo soluciones digitales que combinan experiencias de usuario modernas, arquitecturas sólidas y tecnología para resolver problemas reales.',
@@ -114,6 +118,8 @@ export const es = {
     present: 'Actualidad',
     current: 'Puesto actual',
     technologies: 'Tecnologías',
+    gallery: 'Capturas de mi trabajo',
+    galleryLabel: 'Capturas de mi trabajo en',
   },
   contact: {
     title: 'Contacto',
@@ -131,6 +137,37 @@ export const es = {
   },
   footer: {
     madeWith: 'Hecho con Angular · GitHub Pages',
+  },
+  seo: {
+    home: {
+      title: 'Santiago Barroso · Software Developer / Full Stack Developer',
+      description:
+        'Portafolio de Santiago Barroso Rosales, Software Developer y Full Stack Developer en Puebla, México. Proyectos web, móviles y de IA.',
+    },
+    projects: {
+      title: 'Proyectos · Santiago Barroso',
+      description:
+        'Casos de estudio de proyectos web, móviles y de IA: GymTracker, SIALICO, detección de obstáculos y más.',
+    },
+    about: {
+      title: 'Sobre mí · Santiago Barroso',
+      description:
+        'Ingeniero en Sistemas Computacionales por la UDLAP. Formación, forma de trabajo, idiomas y habilidades.',
+    },
+    experience: {
+      title: 'Experiencia · Santiago Barroso',
+      description:
+        'Experiencia como desarrollador front end en Fundación Club Alpha de Puebla, servicio social en el Digital Makerspace UDLAP y prácticas en Corteza.AI.',
+    },
+    contact: {
+      title: 'Contacto · Santiago Barroso',
+      description:
+        'Escríbeme para oportunidades como Software Developer o Full Stack Developer, en Puebla o remoto.',
+    },
+    notFound: {
+      title: 'Página no encontrada · Santiago Barroso',
+      description: 'Esta página no existe. Regresa al inicio del portafolio de Santiago Barroso.',
+    },
   },
   notFound: {
     title: 'Página no encontrada',

@@ -16,6 +16,9 @@ export const en: Translations = {
     closeImage: 'Close image',
     previousImage: 'Previous image',
     nextImage: 'Next image',
+    previousSlide: 'Previous screenshot',
+    nextSlide: 'Next screenshot',
+    carousel: 'carousel',
   },
   nav: {
     home: 'Home',
@@ -34,7 +37,8 @@ export const en: Translations = {
   },
   home: {
     hero: {
-      greeting: "Hi, I'm Santiago",
+      greeting: "Hi, I'm",
+      degree: 'Computer Systems Engineer',
       role: 'Software Developer / Full Stack Developer',
       intro:
         'I build digital solutions that combine modern user experiences, solid architectures and technology to solve real problems.',
@@ -115,6 +119,8 @@ export const en: Translations = {
     present: 'Present',
     current: 'Current role',
     technologies: 'Technologies',
+    gallery: 'Screenshots of my work',
+    galleryLabel: 'Screenshots of my work at',
   },
   contact: {
     title: 'Contact',
@@ -132,6 +138,37 @@ export const en: Translations = {
   },
   footer: {
     madeWith: 'Built with Angular · GitHub Pages',
+  },
+  seo: {
+    home: {
+      title: 'Santiago Barroso · Software Developer / Full Stack Developer',
+      description:
+        'Portfolio of Santiago Barroso Rosales, Software Developer and Full Stack Developer in Puebla, Mexico. Web, mobile and AI projects.',
+    },
+    projects: {
+      title: 'Projects · Santiago Barroso',
+      description:
+        'Case studies of web, mobile and AI projects: GymTracker, SIALICO, obstacle detection and more.',
+    },
+    about: {
+      title: 'About me · Santiago Barroso',
+      description:
+        'Computer Systems Engineer from UDLAP. Education, way of working, languages and skills.',
+    },
+    experience: {
+      title: 'Experience · Santiago Barroso',
+      description:
+        'Experience as a front end developer at Fundación Club Alpha de Puebla, social service at Digital Makerspace UDLAP and an internship at Corteza.AI.',
+    },
+    contact: {
+      title: 'Contact · Santiago Barroso',
+      description:
+        'Write to me about Software Developer or Full Stack Developer roles, in Puebla or remote.',
+    },
+    notFound: {
+      title: 'Page not found · Santiago Barroso',
+      description: "This page does not exist. Go back to Santiago Barroso's portfolio home.",
+    },
   },
   notFound: {
     title: 'Page not found',

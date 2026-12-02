@@ -17,7 +17,7 @@
     </header>
 
     <!-- Datos rápidos -->
-    <dl class="facts">
+    <dl class="facts" appReveal>
       <div class="fact fact-wide">
         <dt>{{ i18n.t('projects.role') }}</dt>
         <dd>{{ i18n.localize(project.role) }}</dd>
@@ -47,17 +47,17 @@
 
     <!-- Caso de estudio -->
     <div class="sections">
-      <section class="section">
+      <section class="section" appReveal>
         <h2 class="section-title">{{ i18n.t('projects.problem') }}</h2>
         <p>{{ i18n.localize(project.problem) }}</p>
       </section>
 
-      <section class="section">
+      <section class="section" appReveal>
         <h2 class="section-title">{{ i18n.t('projects.solution') }}</h2>
         <p>{{ i18n.localize(project.solution) }}</p>
       </section>
 
-      <section class="section">
+      <section class="section" appReveal>
         <h2 class="section-title">{{ i18n.t('projects.features') }}</h2>
         <ul class="bullets">
           @for (item of i18n.localize(project.features); track $index) {
@@ -67,7 +67,7 @@
       </section>
 
       @if (project.challenges; as challenges) {
-        <section class="section">
+        <section class="section" appReveal>
           <h2 class="section-title">{{ i18n.t('projects.challenges') }}</h2>
           <ul class="bullets">
             @for (item of i18n.localize(challenges); track $index) {
@@ -78,7 +78,7 @@
       }
 
       @if (project.results; as results) {
-        <section class="section">
+        <section class="section" appReveal>
           <h2 class="section-title">{{ i18n.t('projects.results') }}</h2>
           <ul class="bullets">
             @for (item of i18n.localize(results); track $index) {
@@ -89,7 +89,7 @@
       }
 
       @if (project.nextSteps; as nextSteps) {
-        <section class="section">
+        <section class="section" appReveal>
           <h2 class="section-title">{{ i18n.t('projects.nextSteps') }}</h2>
           <ul class="bullets">
             @for (item of i18n.localize(nextSteps); track $index) {
@@ -101,7 +101,7 @@
     </div>
 
     <!-- Galería -->
-    <section class="gallery-section">
+    <section class="gallery-section" appReveal>
       <h2 class="section-title">{{ i18n.t('projects.gallery') }}</h2>
       @if (project.gallery.length > 0) {
         <ul class="gallery">
@@ -129,7 +129,7 @@
 
     <!-- Enlaces -->
     @if (project.links.length > 0 || project.codeOnRequest) {
-      <section class="links-section">
+      <section class="links-section" appReveal>
         <h2 class="section-title">{{ i18n.t('projects.links') }}</h2>
         <div class="links">
           @for (link of project.links; track link.url) {

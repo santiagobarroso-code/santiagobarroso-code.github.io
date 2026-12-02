@@ -8,6 +8,7 @@
   padding: $space-22 0 80px;
 }
 
+// ---------- Texto ----------
 .hero-text {
   flex: 1 1 520px;
   min-width: 0;
@@ -30,11 +31,18 @@
   letter-spacing: $ls-display;
 }
 
+// Uso 1 de 3 del gradiente de marca
 .gradient-text {
   background: linear-gradient(90deg, var(--violet-grad), var(--blue-grad));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.role-block {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
 }
 
 .role {
@@ -44,13 +52,20 @@
   color: var(--text-soft);
 }
 
+.subrole {
+  font-family: $font-mono;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--violet);
+}
+
 .intro {
   max-width: 520px;
   font-size: $fs-lead;
   color: var(--muted);
 }
 
-
+// ---------- Botones ----------
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -76,7 +91,7 @@
   }
 }
 
-
+// Uso 2 de 3 del gradiente de marca
 .btn-primary {
   padding: 0 $space-6;
   background: $brand-gradient;
@@ -104,6 +119,7 @@
   }
 }
 
+// ---------- Arte decorativo ----------
 .hero-art {
   flex: 1 1 400px;
   min-width: 0;
