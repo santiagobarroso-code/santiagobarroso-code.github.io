@@ -91,6 +91,16 @@ export const PROJECTS: Project[] = [
       },
     ],
     links: [
+      {
+        kind: 'code',
+        url: 'https://github.com/santiagobarroso-code/gymtracker-frontend',
+        label: { es: 'Código del frontend', en: 'Frontend code' },
+      },
+      {
+        kind: 'code',
+        url: 'https://github.com/gym-tracker-system/gymtracker-backend',
+        label: { es: 'Código del backend (equipo)', en: 'Backend code (team)' },
+      },
       // [PENDIENTE] { kind: 'store', url: 'https://play.google.com/store/apps/details?id=...' },
     ],
   },
