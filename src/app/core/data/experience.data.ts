@@ -12,18 +12,100 @@ export const EXPERIENCE: Experience[] = [
     location: { es: 'Puebla, México', en: 'Puebla, Mexico' },
     responsibilities: {
       es: [
-        'Desarrollo funcionalidades front-end con Angular e Ionic para web y apps híbridas: investigo y evalúo componentes, diseño interfaces responsivas (teléfono, tableta y escritorio) y las conecto con el backend.',
+        'Desarrollo funcionalidades front-end con Angular e Ionic para web y apps híbridas: investigo y evalúo componentes, diseño interfaces responsivas (teléfono, tableta y escritorio) y las conecto con el backend, probando cada vista y cada petición a los endpoints.',
+        'Desarrollé el frontend de un sistema de gestión de contratos y nóminas para profesores, integrado con Firmenti para la firma electrónica: estadísticas, revisión de los documentos que sube cada profesor, generación de su enlace de firma y consulta del documento firmado.',
+        'Diseñé la mayoría de las pantallas del panel de notificaciones (sincronización de pagos, creación de campañas multicanal, entre otras) y del sistema de invitaciones a eventos con confirmación por QR, y las migré a un estilo de glassmorfismo y liquid glass.',
         'Trabajo en entornos de pruebas y producción: escribo pruebas unitarias de componentes y E2E, despliego cambios a producción vía SSH (Bitvise) y corrijo errores de compatibilidad.',
         'Brindo soporte técnico resolviendo tickets de distintos sistemas del club (registros de pulseras, tótems de pago, entre otros), usando Odoo, TablePlus y RealVNC Viewer.',
       ],
       en: [
-        'Develop front-end features with Angular and Ionic for web and hybrid apps: research and evaluate components, design responsive interfaces (phone, tablet and desktop) and connect them to the backend.',
+        'Develop front-end features with Angular and Ionic for web and hybrid apps: research and evaluate components, design responsive interfaces (phone, tablet and desktop) and connect them to the backend, testing each view and each request to the endpoints.',
+        'Built the frontend of a contract and payroll management system for teachers, integrated with Firmenti for e-signatures: statistics, review of the documents each teacher uploads, creation of their signing link and viewing the signed document.',
+        'Designed most of the screens of the notifications panel (payment sync, multichannel campaign creation, among others) and of the event invitation system with QR check-in, and moved them to a glassmorphism and liquid glass style.',
         'Work in staging and production environments: write component unit tests and E2E tests, deploy changes to production via SSH (Bitvise) and fix compatibility issues.',
         "Provide technical support by resolving tickets for the club's systems (wristband logs, payment kiosks, among others), using Odoo, TablePlus and RealVNC Viewer.",
       ],
     },
-    technologies: ['Angular', 'Ionic', 'TypeScript', 'Odoo', 'TablePlus', 'Bitvise SSH', 'RealVNC Viewer'],
-    gallery: [],
+    technologies: ['Angular', 'Ionic', 'TypeScript', 'Firmenti', 'Odoo', 'TablePlus', 'Bitvise SSH', 'RealVNC Viewer'],
+    gallery: [
+      {
+        src: 'experience/club-alpha/01.webp',
+        caption: {
+          es: 'Panel de campañas y notificaciones: pagos, campañas multicanal, plantillas de WhatsApp, promociones y geocercas.',
+          en: 'Campaign and notification panel: payments, multichannel campaigns, WhatsApp templates, promotions and geofences.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/02.webp',
+        caption: {
+          es: 'El mismo panel en modo oscuro, con el menú lateral contraído.',
+          en: 'The same panel in dark mode, with the side menu collapsed.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/03.webp',
+        caption: {
+          es: 'Historial de campañas multicanal con filtro por estado.',
+          en: 'Multichannel campaign history with a status filter.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/04.webp',
+        caption: {
+          es: 'Confirmación de asistencia a un evento escaneando un código QR desde el celular.',
+          en: 'Event attendance check-in by scanning a QR code from a phone.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/10.webp',
+        caption: {
+          es: 'Reportes de invitaciones a un evento, con descarga por clasificación.',
+          en: 'Event invitation reports, with downloads by category.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/11.webp',
+        caption: {
+          es: 'Lista de invitados con búsqueda y check-in manual.',
+          en: 'Guest list with search and manual check-in.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/05.webp',
+        caption: {
+          es: 'Panel de expedientes de profesores: firmas por estado y documentos por tipo.',
+          en: 'Teacher records panel: signatures by status and documents by type.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/06.webp',
+        caption: {
+          es: 'Registro de docentes en dos pasos: datos personales y documentos.',
+          en: 'Two-step teacher registration: personal data and documents.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/07.webp',
+        caption: {
+          es: 'Documentos del docente: CV, contrato y nómina con su estado.',
+          en: 'Teacher documents: CV, contract and payroll with their status.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/08.webp',
+        caption: {
+          es: 'Plantillas de documentos obligatorios para cada profesor nuevo.',
+          en: 'Templates of required documents for each new teacher.',
+        },
+      },
+      {
+        src: 'experience/club-alpha/09.webp',
+        caption: {
+          es: 'Contrato y nómina con flujo de datos, vista previa y firma, y nuevas versiones.',
+          en: 'Contract and payroll with a data, preview and sign flow, and new versions.',
+        },
+      },
+    ],
   },
   {
     id: 'digital-makerspace',
